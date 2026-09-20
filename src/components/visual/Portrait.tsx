@@ -1,5 +1,5 @@
 import { seeded } from "@/lib/utils";
-import { brandHues } from "@/lib/palette";
+import { artHue, artSat, brandHues } from "@/lib/palette";
 
 /**
  * Generated creator portrait.
@@ -35,9 +35,11 @@ export function Portrait({
   ).toString(36)}`;
 
   const [h1, h2] = brandHues(hues);
-  const base = `hsl(${h1} 64% 7%)`;
-  const glow = `hsl(${h2} 92% 58%)`;
-  const glow2 = `hsl(${h1} 96% 62%)`;
+  // Applied through `style`, never `fill=`: SVG presentation attributes do not
+  // substitute var(), and these hues carry a runtime-rotatable custom property.
+  const base = `hsl(${artHue(h1)} ${artSat(64)} 7%)`;
+  const glow = `hsl(${artHue(h2)} ${artSat(92)} 58%)`;
+  const glow2 = `hsl(${artHue(h1)} ${artSat(96)} 62%)`;
 
   // Figure proportions — head, short neck, torso bell, kept in the upper
   // two-thirds so a 4:5 crop reads as a portrait. Every value is seeded, so the
@@ -102,16 +104,16 @@ export function Portrait({
     >
       <defs>
         <radialGradient id={`${uid}-flash`} cx={`${glowX}%`} cy={`${glowY}%`} r="62%">
-          <stop offset="0%" stopColor={glow} stopOpacity="0.95" />
-          <stop offset="46%" stopColor={glow2} stopOpacity="0.42" />
-          <stop offset="100%" stopColor={base} stopOpacity="0" />
+          <stop offset="0%" style={{ stopColor: glow, stopOpacity: 0.95 }} />
+          <stop offset="46%" style={{ stopColor: glow2, stopOpacity: 0.42 }} />
+          <stop offset="100%" style={{ stopColor: base, stopOpacity: 0 }} />
         </radialGradient>
         <linearGradient id={`${uid}-rim`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={glow} />
-          <stop offset="100%" stopColor={glow2} />
+          <stop offset="0%" style={{ stopColor: glow }} />
+          <stop offset="100%" style={{ stopColor: glow2 }} />
         </linearGradient>
         <pattern id={`${uid}-dots`} width="7" height="7" patternUnits="userSpaceOnUse">
-          <circle cx="1.6" cy="1.6" r="1.1" fill={glow} fillOpacity="0.5" />
+          <circle cx="1.6" cy="1.6" r="1.1" fillOpacity="0.5" style={{ fill: glow }} />
         </pattern>
         <filter id={`${uid}-soft`} x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="26" />
@@ -130,13 +132,13 @@ export function Portrait({
         </clipPath>
       </defs>
 
-      <rect width="400" height="500" fill={base} />
+      <rect width="400" height="500" style={{ fill: base }} />
       <rect width="400" height="500" fill={`url(#${uid}-flash)`} />
 
       {/* Soft chromatic fields behind the figure */}
       <g filter={`url(#${uid}-soft)`} opacity="0.7">
-        <ellipse cx={90 + r() * 220} cy={90 + r() * 120} rx="120" ry="80" fill={glow2} opacity="0.55" />
-        <ellipse cx={80 + r() * 240} cy={330 + r() * 120} rx="150" ry="90" fill={glow} opacity="0.35" />
+        <ellipse cx={90 + r() * 220} cy={90 + r() * 120} rx="120" ry="80" opacity="0.55" style={{ fill: glow2 }} />
+        <ellipse cx={80 + r() * 240} cy={330 + r() * 120} rx="150" ry="90" opacity="0.35" style={{ fill: glow }} />
       </g>
 
       {/* Chromatic rim: bright figure offset behind the dark one */}
@@ -147,7 +149,7 @@ export function Portrait({
         {hair && <path d={hair} />}
       </g>
 
-      <g transform={`rotate(${tilt} 200 260)`} fill={base}>
+      <g transform={`rotate(${tilt} 200 260)`} style={{ fill: base }}>
         <path d={torso} />
         <path d={neck} />
         <circle cx="200" cy={headCy} r={headR} />
@@ -157,11 +159,11 @@ export function Portrait({
       {/* Halftone texture, clipped to the figure only */}
       <g clipPath={`url(#${uid}-figure)`} opacity="0.5">
         <rect width="400" height="500" fill={`url(#${uid}-dots)`} />
-        <rect x="0" y={headCy + headR + 30} width="400" height="3" fill={glow} opacity="0.45" />
+        <rect x="0" y={headCy + headR + 30} width="400" height="3" opacity="0.45" style={{ fill: glow }} />
       </g>
 
       {/* Small human signals */}
-      <g transform={`rotate(${tilt} 200 260)`} stroke={glow} strokeWidth="3" fill="none" opacity="0.9">
+      <g transform={`rotate(${tilt} 200 260)`} strokeWidth="3" opacity="0.9" style={{ stroke: glow, fill: "none" }}>
         {earring && <circle cx={200 - headR + 8} cy={headCy + 26} r="8" />}
         {collar && (
           <path

@@ -7,7 +7,7 @@ export function Badge({
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.12em]",
-        tone === "signal" && "bg-[var(--signal)] text-white",
+        tone === "signal" && "bg-[var(--signal)] text-[color:var(--signal-ink)]",
         tone === "quiet" && "bg-white/8 text-[color:var(--bone-dim)] [.on-paper_&]:bg-black/8 [.on-paper_&]:text-black/60",
         tone === "line" && "border border-[var(--rule-strong)] text-[color:var(--bone-dim)]",
         className,

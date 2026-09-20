@@ -236,7 +236,7 @@ function Choice({
               key={o}
               className={`cursor-pointer rounded-full border px-4 py-2.5 text-[0.78rem] transition-colors duration-300 ${
                 on
-                  ? "border-[var(--signal)] bg-[var(--signal)] text-white"
+                  ? "border-[var(--signal)] bg-[var(--signal)] text-[color:var(--signal-ink)]"
                   : "border-[var(--rule-strong)] text-[color:var(--bone-dim)] hover:border-[var(--bone)] hover:text-[color:var(--bone)]"
               }`}
             >

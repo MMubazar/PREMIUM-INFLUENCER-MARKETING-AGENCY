@@ -82,7 +82,7 @@ export function Navbar() {
             <MagneticButton>
               <Link
                 href="/contact"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-[var(--rule-strong)] px-5 py-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-500 hover:text-white"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-[var(--rule-strong)] px-5 py-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-500 hover:text-[color:var(--signal-ink)]"
               >
                 <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-[var(--signal)] transition-transform duration-500 ease-[var(--ease)] group-hover:scale-y-100" />
                 <span className="relative z-10">Let&rsquo;s talk</span>

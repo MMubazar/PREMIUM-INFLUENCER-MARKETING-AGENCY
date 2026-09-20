@@ -23,13 +23,13 @@ export function CreatorFilters({
             className={cn(
               "relative overflow-hidden rounded-full border px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.11em] transition-colors duration-400",
               active
-                ? "border-[var(--signal)] bg-[var(--signal)] text-white"
+                ? "border-[var(--signal)] bg-[var(--signal)] text-[color:var(--signal-ink)]"
                 : "border-[var(--rule)] text-[color:var(--grey)] hover:border-[var(--rule-strong)] hover:text-[color:var(--bone)]",
             )}
           >
             {o}
             {counts?.[o] !== undefined && (
-              <span className={cn("ml-2 tabular-nums", active ? "text-white/70" : "text-[color:var(--grey)]")}>
+              <span className={cn("ml-2 tabular-nums", active ? "text-[color:var(--signal-ink)] opacity-70" : "text-[color:var(--grey)]")}>
                 {counts[o]}
               </span>
             )}

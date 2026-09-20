@@ -85,7 +85,7 @@ export function CustomCursor() {
         }}
       >
         <span
-          className="u-meta text-[0.6rem] leading-none text-white transition-opacity duration-200"
+          className="u-meta text-[0.6rem] leading-none text-[color:var(--signal-ink)] transition-opacity duration-200"
           style={{ opacity: label ? 1 : 0, letterSpacing: "0.14em" }}
         >
           {label}

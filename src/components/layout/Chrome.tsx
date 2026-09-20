@@ -8,6 +8,7 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Loader } from "@/components/layout/Loader";
 import { CustomCursor } from "@/components/animations/CustomCursor";
+import { ThemeSwitcher } from "@/components/demo/ThemeSwitcher";
 
 export function Chrome({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
@@ -25,6 +26,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
       <SmoothScroll />
       <CustomCursor />
       <ScrollProgress />
+      <ThemeSwitcher />
       {loading && <Loader onDone={done} />}
       <Navbar />
       <PageTransition>

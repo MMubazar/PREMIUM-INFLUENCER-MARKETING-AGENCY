@@ -12,7 +12,13 @@
   --bone-dim: #c9c5bc;     /* muted paper */
   --grey: #7a7a80;         /* quiet text */
   --signal: #ff1f5a;       /* the one accent. live data, active state, cursor */
-  --signal-ink: #ffffff;   /* text on signal */
+  --signal-ink: #ffffff;   /* text ON the accent — flips dark for light accents */
+
+  /* Two knobs that recolour every generated portrait and plate at runtime.
+     The artwork is server-rendered SVG, so its hues are emitted as
+     calc(<base>deg + var(--art-hue-shift)) — see src/lib/palette.ts. */
+  --art-hue-shift: 0deg;
+  --art-sat: 1;
 
   --rule: color-mix(in srgb, var(--bone) 16%, transparent);
   --rule-strong: color-mix(in srgb, var(--bone) 34%, transparent);
@@ -42,6 +48,42 @@
   --font-serif: var(--font-instrument), Georgia, serif;
 
   --breakpoint-xs: 26.875rem;
+}
+
+/* ==========================================================================
+   BRAND SKINS
+   A skin is these six values and nothing else. Add one here, add a row to
+   src/data/themes.ts, and the whole site — including the generated artwork —
+   re-skins with no component changes.
+   ========================================================================== */
+:root[data-theme="cyanotype"] {
+  --bone: #e6e9f0;
+  --bone-dim: #c2c7d4;
+  --grey: #7b8092;
+  --signal: #4a7bff;
+  --signal-ink: #ffffff;
+  --art-hue-shift: 205deg;
+  --art-sat: 0.95;
+}
+
+:root[data-theme="chlorophyll"] {
+  --bone: #eaece3;
+  --bone-dim: #c6cbbb;
+  --grey: #7e8478;
+  --signal: #b8ff29;
+  --signal-ink: #0a0a0a;
+  --art-hue-shift: 95deg;
+  --art-sat: 0.9;
+}
+
+:root[data-theme="maison"] {
+  --bone: #efe9dc;
+  --bone-dim: #cdc5b3;
+  --grey: #857e70;
+  --signal: #c9a227;
+  --signal-ink: #0a0a0a;
+  --art-hue-shift: 30deg;
+  --art-sat: 0.55;
 }
 
 /* ==========================================================================

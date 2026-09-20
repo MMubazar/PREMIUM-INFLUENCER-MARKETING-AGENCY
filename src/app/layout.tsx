@@ -60,10 +60,19 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${instrument.variable}`}>
+      <head>
+        {/* Applies the saved demo skin before first paint. Remove this, the
+            ThemeSwitcher and src/data/themes.ts for a single-brand build. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('hs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded-full focus:bg-[var(--signal)] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded-full focus:bg-[var(--signal)] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-[color:var(--signal-ink)]"
         >
           Skip to content
         </a>

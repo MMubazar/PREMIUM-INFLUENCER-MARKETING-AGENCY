@@ -13,7 +13,7 @@ const variants: Record<Variant, string> = {
   solid: "bg-[var(--bone)] text-[color:var(--ink)] hover:text-[color:var(--bone)]",
   outline:
     "border border-[var(--rule-strong)] text-[color:var(--bone)] hover:text-[color:var(--ink)] [.on-paper_&]:border-black/25 [.on-paper_&]:text-[color:var(--ink)] [.on-paper_&]:hover:text-[color:var(--bone)]",
-  signal: "bg-[var(--signal)] text-white hover:text-white",
+  signal: "bg-[var(--signal)] text-[color:var(--signal-ink)] hover:text-[color:var(--bone)]",
   quiet: "px-0 py-1 text-[color:var(--grey)] hover:text-[color:var(--bone)]",
 };
 

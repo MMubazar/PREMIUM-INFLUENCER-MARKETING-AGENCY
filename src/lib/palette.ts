@@ -29,3 +29,23 @@ export function brandHues([a, b]: [number, number]): [number, number] {
   }
   return [base, accent];
 }
+
+/**
+ * Wraps a hue so it can be rotated at runtime from CSS.
+ *
+ * The generated artwork is server-rendered SVG, so a theme change cannot
+ * re-render it. Emitting the hue as `calc(<base>deg + var(--art-hue-shift))`
+ * lets a single custom property on :root recolour every plate and portrait on
+ * the page instantly, with no filter and no repaint cost.
+ *
+ * NOTE: `var()` is not substituted inside SVG presentation attributes, so any
+ * colour built with this MUST be applied through `style`, never `fill=`.
+ */
+export function artHue(h: number) {
+  return `calc(${h}deg + var(--art-hue-shift, 0deg))`;
+}
+
+/** Saturation, scalable at runtime — lets a skin read muted or electric. */
+export function artSat(s: number) {
+  return `calc(${s}% * var(--art-sat, 1))`;
+}
