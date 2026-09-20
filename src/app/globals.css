@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Swap these six values and the whole site re-skins to a client's brand.
+   ========================================================================== */
+:root {
+  --ink: #000000;          /* page black — broadcast surface */
+  --panel: #101012;        /* raised black */
+  --panel-2: #191919;      /* hairline / inset */
+  --bone: #edeae3;         /* warm off-white — paper surface */
+  --bone-dim: #c9c5bc;     /* muted paper */
+  --grey: #7a7a80;         /* quiet text */
+  --signal: #ff1f5a;       /* the one accent. live data, active state, cursor */
+  --signal-ink: #ffffff;   /* text on signal */
+
+  --rule: color-mix(in srgb, var(--bone) 16%, transparent);
+  --rule-strong: color-mix(in srgb, var(--bone) 34%, transparent);
+
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --bay: clamp(5rem, 11vw, 11rem);      /* vertical section rhythm */
+  --max: 108rem;
+
+  --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-bone: var(--bone);
+  --color-bone-dim: var(--bone-dim);
+  --color-grey: var(--grey);
+  --color-signal: var(--signal);
+  --color-rule: var(--rule);
+
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --breakpoint-xs: 26.875rem;
+}
+
+/* ==========================================================================
+   BASE
+   Layered so that Tailwind utilities (which live in @layer utilities, and
+   therefore come later) can always override an element reset.
+   ========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--bone);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /* No overflow clip here on purpose: a non-visible overflow on the scroller
+       pushes GSAP ScrollTrigger into transform-pinning, which mis-measures the
+       pinned campaign section. Horizontal overflow is prevented per-component. */
+  }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  ::selection { background: var(--signal); color: var(--signal-ink); }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  img, svg, video, canvas { display: block; max-width: 100%; }
+}
+
+/* ==========================================================================
+   TYPE, LAYOUT, TEXTURE
+   In @layer components so a one-off Tailwind utility on the same element
+   (e.g. `u-body text-[0.9rem]`) still wins.
+   ========================================================================== */
+@layer components {
+  /* ==========================================================================
+     TYPE
+     One family (Archivo, width + weight axes) carries everything.
+     Instrument Serif italic is reserved for statement lines only.
+     ========================================================================== */
+  .u-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 118%;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .u-d1 { font-size: clamp(2.5rem, 9.1vw, 8.6rem); }
+  .u-d2 { font-size: clamp(2.1rem, 7vw, 6.2rem); }
+  .u-d3 { font-size: clamp(1.75rem, 4.4vw, 3.6rem); }
+  .u-d4 { font-size: clamp(1.35rem, 2.9vw, 2.35rem); line-height: 0.95; }
+
+  .u-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    font-stretch: normal;
+    letter-spacing: -0.015em;
+  }
+
+  .u-body {
+    font-size: clamp(0.98rem, 0.42vw + 0.88rem, 1.16rem);
+    line-height: 1.62;
+    color: color-mix(in srgb, var(--bone) 74%, transparent);
+    max-width: 62ch;
+  }
+
+  .u-lead {
+    font-size: clamp(1.12rem, 1.15vw + 0.9rem, 1.6rem);
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+    color: color-mix(in srgb, var(--bone) 88%, transparent);
+    max-width: 46ch;
+  }
+
+  /* Small structural type. Kept sentence-case on purpose — tracked-out caps
+     are only used where the content is a genuine index marker. */
+  .u-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-stretch: 92%;
+    color: var(--grey);
+  }
+
+  .u-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 118%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 0.82;
+  }
+
+  /* ==========================================================================
+     LAYOUT
+     ========================================================================== */
+  .u-shell {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .u-bay { padding-block: var(--bay); }
+
+  .u-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .u-rule { border-top: 1px solid var(--rule); }
+
+  .on-paper {
+    background: var(--bone);
+    color: var(--ink);
+  }
+  .on-paper .u-body { color: color-mix(in srgb, #000 68%, transparent); }
+  .on-paper .u-lead { color: color-mix(in srgb, #000 82%, transparent); }
+  .on-paper .u-meta { color: color-mix(in srgb, #000 52%, transparent); }
+  .on-paper { --rule: color-mix(in srgb, #000 16%, transparent); }
+
+  /* ==========================================================================
+     TEXTURE — one film grain over the whole document, not per-card decoration
+     ========================================================================== */
+  .u-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.32;
+    mix-blend-mode: overlay;
+    background-image: var(--grain-url);
+    background-size: 180px 180px;
+  }
+}
+
+/* ==========================================================================
+   MOTION PRIMITIVES
+   ========================================================================== */
+[data-reveal] { will-change: transform, opacity; }
+
+.u-line-mask { display: block; overflow: hidden; }
+.u-line-mask > span { display: block; }
+
+@keyframes u-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes u-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+
+@keyframes u-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+
+.u-live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--signal);
+  animation: u-pulse 2.4s var(--ease) infinite;
+}
+
+/* Hide native cursor only where a custom one is actually rendered */
+html[data-cursor="on"], html[data-cursor="on"] * { cursor: none !important; }
+html[data-cursor="on"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-cursor="on"] textarea { cursor: text !important; }
+html[data-cursor="on"] select { cursor: pointer !important; }
+
+.u-noscroll { overflow: hidden; }
+
+/* ==========================================================================
+   REDUCED MOTION — strip parallax, drift, marquee and 3D idle motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .u-marquee-track { animation: none !important; }
+}
